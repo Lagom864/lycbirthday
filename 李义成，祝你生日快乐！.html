@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李义成，生日快乐！</title>
+    <style>
+        /* 男生向低饱和配色：浅灰蓝+米咖+浅青，轻拟物质感 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f5f7f9; /* 浅灰底，清爽不寡淡 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            overflow-x: hidden;
+            position: relative; /* 新增：为彩带容器做定位 */
+        }
+        /* 彩带容器 */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* 不遮挡其他交互 */
+            z-index: 999;
+            overflow: hidden;
+        }
+        /* 彩带样式（男生向低饱和色系） */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 20px;
+            background: #4a6580; /* 深灰蓝 */
+            opacity: 0.8;
+            border-radius: 2px;
+            animation: confetti-fall 3s ease-in-out forwards;
+        }
+        .confetti:nth-child(2n) {
+            background: #d0e1e9; /* 浅青 */
+            width: 6px;
+            height: 18px;
+        }
+        .confetti:nth-child(3n) {
+            background: #f9c74f; /* 浅黄 */
+            width: 10px;
+            height: 15px;
+            border-radius: 50%;
+        }
+        .confetti:nth-child(4n) {
+            background: #e8e0d5; /* 米咖 */
+            width: 7px;
+            height: 22px;
+            transform: rotate(45deg);
+        }
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* 顶部生日信息卡片（轻拟物磨砂玻璃） */
+        .birthday-info {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(180, 195, 210, 0.3);
+            border-radius: 20px; /* 高圆角，治愈感 */
+            padding: 20px 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(120, 140, 160, 0.1);
+            z-index: 10; /* 高于彩带 */
+        }
+        .info-title {
+            font-size: 1.8rem;
+            color: #2d4059; /* 深灰蓝，男生向主色 */
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .info-sub {
+            font-size: 1rem;
+            color: #5a6f8b; /* 浅灰蓝，辅助色 */
+            line-height: 1.5;
+        }
+        /* 轻拟物蛋糕（无粉感，浅青+米咖） */
+        .cake-container {
+            position: relative;
+            margin-bottom: 50px;
+            z-index: 10; /* 高于彩带 */
+        }
+        .cake-base {
+            width: 220px;
+            height: 80px;
+            background: #e8e0d5; /* 米咖色蛋糕底 */
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 5px 0 rgba(200, 190, 175, 0.4);
+        }
+        .cake-top {
+            width: 200px;
+            height: 60px;
+            background: #d0e1e9; /* 浅青奶油顶 */
+            border-radius: 15px 15px 0 0;
+            position: absolute;
+            top: -60px;
+            left: 10px;
+            box-shadow: inset 0 -5px 0 rgba(160, 190, 205, 0.3);
+        }
+        /* 男生向蜡烛（深青+浅黄火苗，不花哨） */
+        .candle {
+            width: 12px;
+            height: 45px;
+            background: linear-gradient(to top, #2d4059, #4a6580); /* 渐变深青蜡烛 */
+            border-radius: 6px 6px 0 0;
+            position: absolute;
+            top: -105px;
+            left: 104px;
+            transition: all 0.3s ease; /* 加快消失动画 */
+            box-shadow: 0 0 5px rgba(45, 64, 89, 0.2);
+            z-index: 10;
+        }
+        .flame {
+            width: 18px;
+            height: 35px;
+            background: radial-gradient(#fff3b0, #f9c74f); /* 浅黄火苗，不刺眼 */
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -35px;
+            left: -3px;
+            box-shadow: 0 0 10px rgba(249, 199, 79, 0.5);
+            animation: flame-flicker 0.8s infinite alternate;
+        }
+        @keyframes flame-flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.05) rotate(2deg); }
+        }
+        /* 蜡烛熄灭+消失样式 */
+        .blown .flame { 
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        .blown .candle { 
+            opacity: 0;
+            transform: translateY(50px); /* 自上而下消失 */
+            height: 0; /* 快速收缩消失 */
+        }
+        /* 微交互：手写祝福框（男生向简约） */
+        .wish-box {
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(180, 195, 210, 0.4);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(120, 140, 160, 0.1);
+            z-index: 10; /* 高于彩带 */
+        }
+        .wish-title {
+            font-size: 1.2rem;
+            color: #2d4059;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        #wish-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d0e1e9;
+            border-radius: 12px;
+            outline: none;
+            font-size: 1rem;
+            background: #f8fafc;
+            color: #2d4059;
+            resize: none;
+            height: 80px;
+            margin-bottom: 10px;
+            display: none; /* 隐藏输入框，直接显示固定祝福 */
+        }
+        #wish-btn {
+            width: 100%;
+            padding: 12px;
+            background: #4a6580;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: none; /* 隐藏发送按钮 */
+        }
+        #wish-display {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f5f8;
+            border-radius: 12px;
+            color: #2d4059;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            min-height: 80px;
+            font-style: italic; /* 手写感斜体 */
+            text-align: center;
+        }
+        /* 底部赠礼信息 */
+        .gift-from {
+            margin-top: 30px;
+            color: #5a6f8b;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 500;
+            z-index: 10; /* 高于彩带 */
+        }
+        /* 提示文字 */
+        .tip-text {
+            color: #5a6f8b;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            z-index: 10; /* 高于彩带 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 彩带容器 -->
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <!-- 生日信息卡片 -->
+    <div class="birthday-info">
+        <div class="info-title">李义成 🎂 生日快乐！</div>
+        <div class="info-sub">2010年12月14日 · 今日快乐</div>
+    </div>
+
+    <!-- 轻拟物蛋糕 -->
+    <div class="cake-container">
+        <div class="cake-base"></div>
+        <div class="cake-top"></div>
+        <div class="candle" id="candle">
+            <div class="flame" id="flame"></div>
+        </div>
+    </div>
+    <p class="tip-text">点击蜡烛吹灭它 ✨</p>
+
+    <!-- 手写祝福框（固定祝福语） -->
+    <div class="wish-box">
+        <div class="wish-title">🍰生日祝福🍰</div>
+        <textarea id="wish-input" placeholder="写下想对义成说的话吧..."></textarea>
+        <button id="wish-btn">送出祝福</button>
+        <div id="wish-display">哈喽，李义成🍊 祝你15岁生日快乐🍰祝你在新的一岁里所愿皆所得✌️</div>
+    </div>
+
+    <!-- 底部赠礼信息 -->
+    <div class="gift-from">From:吴沛锦</div>
+
+    <script>
+        // 1. 生成彩带函数
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const confettiCount = 150; // 彩带数量（男生向适中，不花哨）
+            
+            // 清空原有彩带（避免重复点击重复生成）
+            container.innerHTML = '';
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // 随机位置
+                const left = Math.random() * 100;
+                confetti.style.left = `${left}%`;
+                
+                // 随机初始偏移
+                confetti.style.top = `${Math.random() * -20}px`;
+                
+                // 随机动画时长
+                confetti.style.animationDuration = `${2 + Math.random() * 3}s`;
+                
+                // 随机旋转
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                // 随机延迟
+                confetti.style.animationDelay = `${Math.random() * 1}s`;
+                
+                container.appendChild(confetti);
+            }
+        }
+
+        // 2. 吹蜡烛交互（男生向音效：低沉的吹风声，无甜腻感）
+        const candle = document.getElementById('candle');
+        let candleClicked = false; // 防止重复点击
+        candle.addEventListener('click', () => {
+            if (candleClicked) return;
+            candleClicked = true;
+            
+            // 蜡烛熄灭+消失动画
+            candle.classList.add('blown');
+            
+            // 吹蜡烛音效
+            const blowAudio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-wind-blowing-softly-1217.mp3');
+            blowAudio.volume = 0.7;
+            blowAudio.play();
+            
+            // 播放彩带音效（轻脆的庆祝声，男生向）
+            const confettiAudio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-celebration-whistles-914.mp3');
+            confettiAudio.volume = 0.6;
+            confettiAudio.play();
+            
+            // 生成彩带
+            createConfetti();
+            
+            // 修改提示语
+            document.querySelector('.tip-text').textContent = '蜡烛吹灭啦！愿所有美好都如约而至 🎈';
+        });
+    </script>
+</body>
+</html>
